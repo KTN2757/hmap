@@ -113,14 +113,20 @@ print("For B\n#equal bins: %s\t#excess bins: %s\t#deficit bins: %s" % tuple(
 #change one pixel function - R
 def change_n_pixels_R(curVal, tgtVal, nToChange):
     #find a pixel to change
-    candidatePxls = pxlsByVal_R[curVal]
+    #Fix: convert set to list for random.sample
+    candidatePxls = list(pxlsByVal_R[curVal])
+    if not candidatePxls:
+        return
+    #Fix: don't sample more than available
+    nToChange = min(nToChange, len(candidatePxls))
     chosenPxls = random.sample(candidatePxls, nToChange)
 
     #change the pixel
     for pxl in chosenPxls:
         srcPix[pxl] = (tgtVal, srcPix[pxl][1], srcPix[pxl][2])
         #update pixel list
-        pxlsByVal_R[curVal].remove(pxl)
+        #Fix: use discard instead of remove to avoid KeyError
+        pxlsByVal_R[curVal].discard(pxl)
         pxlsByVal_R[tgtVal].add(pxl)
 
     #update the histograms
@@ -131,14 +137,20 @@ def change_n_pixels_R(curVal, tgtVal, nToChange):
 #change one pixel function - G
 def change_n_pixels_G(curVal, tgtVal, nToChange):
     #find a pixel to change
-    candidatePxls = pxlsByVal_G[curVal]
+    #Fix: convert set to list for random.sample
+    candidatePxls = list(pxlsByVal_G[curVal])
+    if not candidatePxls:
+        return
+    #Fix: don't sample more than available
+    nToChange = min(nToChange, len(candidatePxls))
     chosenPxls = random.sample(candidatePxls, nToChange)
 
     #change the pixel
     for pxl in chosenPxls:
         srcPix[pxl] = (srcPix[pxl][0], tgtVal, srcPix[pxl][2])
         #update pixel list
-        pxlsByVal_G[curVal].remove(pxl)
+        #Fix: use discard instead of remove to avoid KeyError
+        pxlsByVal_G[curVal].discard(pxl)
         pxlsByVal_G[tgtVal].add(pxl)
 
     #update the histograms
@@ -149,14 +161,20 @@ def change_n_pixels_G(curVal, tgtVal, nToChange):
 #change one pixel function - B
 def change_n_pixels_B(curVal, tgtVal, nToChange):
     #find a pixel to change
-    candidatePxls = pxlsByVal_B[curVal]
+    #Fix: convert set to list for random.sample
+    candidatePxls = list(pxlsByVal_B[curVal])
+    if not candidatePxls:
+        return
+    #Fix: don't sample more than available
+    nToChange = min(nToChange, len(candidatePxls))
     chosenPxls = random.sample(candidatePxls, nToChange)
 
     #change the pixel
     for pxl in chosenPxls:
         srcPix[pxl] = (srcPix[pxl][0], srcPix[pxl][1], tgtVal)
         #update pixel list
-        pxlsByVal_B[curVal].remove(pxl)
+        #Fix: use discard instead of remove to avoid KeyError
+        pxlsByVal_B[curVal].discard(pxl)
         pxlsByVal_B[tgtVal].add(pxl)
 
     #update the histograms

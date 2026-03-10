@@ -59,14 +59,19 @@ print("#equal bins: %s\t#excess bins: %s\t#deficit bins: %s" % tuple(
 #change one pixel function
 def change_n_pixels(curVal, tgtVal, nToChange):
     #find a pixel to change
-    candidatePxls = pxlsByVal[curVal]
+    #Fix: convert set to list for random.sample
+    candidatePxls = list(pxlsByVal[curVal])
+    if not candidatePxls:
+        return
+    #Fix: don't sample more than available
+    nToChange = min(nToChange, len(candidatePxls))
     chosenPxls = random.sample(candidatePxls, nToChange)
 
     #change the pixel
     for pxl in chosenPxls:
         srcPix[pxl] = (tgtVal, tgtVal, tgtVal)
         #update pixel list
-        pxlsByVal[curVal].remove(pxl)
+        pxlsByVal[curVal].discard(pxl)
         pxlsByVal[tgtVal].add(pxl)
 
     #update the histograms
